@@ -1,0 +1,125 @@
++<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JobConnect | Find Your Next Opportunity</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: Arial, sans-serif; color: #172033;
+      background: #f4f7fb;
+    }
+    header {
+      background: #14213d; color: white; padding: 22px 8%;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .brand { font-size: 25px; font-weight: bold; }
+    .brand span { color: #61d6c5; }
+    header a { color: white; text-decoration: none; }
+    .hero {
+      padding: 65px 8%; text-align: center; color: white;
+      background: linear-gradient(120deg, #244a83, #167d88);
+    }
+    .hero h1 { font-size: clamp(30px, 5vw, 48px); margin: 0 0 12px; }
+    .hero p { font-size: 17px; opacity: .92; }
+    .search { max-width: 650px; margin: 25px auto 0; display: flex; gap: 8px; }
+    input, select {
+      width: 100%; padding: 13px; border: 1px solid #d6dce6;
+      border-radius: 8px; font-size: 15px;
+    }
+    button {
+      border: 0; border-radius: 8px; padding: 13px 20px;
+      background: #12a594; color: white; font-weight: bold;
+      cursor: pointer; white-space: nowrap;
+    }
+    main { max-width: 1100px; margin: 35px auto; padding: 0 20px; }
+    .section-title { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .content { display: grid; grid-template-columns: 1.7fr 1fr; gap: 22px; margin-top: 20px; }
+    .job, .form-card {
+      background: white; border: 1px solid #e5eaf1; border-radius: 13px;
+      padding: 20px; margin-bottom: 14px; box-shadow: 0 5px 18px #15294a0a;
+    }
+    .job h3 { margin: 0 0 8px; color: #1d4778; }
+    .muted { color: #68758a; font-size: 14px; }
+    .tag {
+      display: inline-block; margin-top: 12px; padding: 6px 10px;
+      border-radius: 20px; color: #08796e; background: #e3f7f3; font-size: 12px;
+    }
+    .form-card h2 { margin-top: 0; }
+    .form-card input, .form-card select { margin: 7px 0 12px; }
+    .form-card button { width: 100%; }
+    .empty { padding: 25px; background: white; border-radius: 10px; color: #68758a; }
+    footer { text-align: center; padding: 25px; color: #68758a; font-size: 13px; }
+    @media (max-width: 750px) {
+      .content { grid-template-columns: 1fr; }
+      header { padding: 18px 5%; }
+      .search { flex-direction: column; }
+      .section-title { align-items: flex-start; flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">Job<span>Connect</span></div>
+    <a href="#post-job">Post a Job</a>
+  </header>
+
+  <section class="hero">
+    <h1>Find a job that fits your future</h1>
+    <p>Explore opportunities and take the next step in your career.</p>
+    <form class="search" method="get" action="/">
+      <input type="text" name="q" placeholder="Search job, company or location..." value="{{ keyword }}">
+      <button type="submit">Search Jobs</button>
+    </form>
+  </section>
+
+  <main>
+    <div class="section-title">
+      <div>
+        <h2>Latest Opportunities</h2>
+        <div class="muted">Browse available jobs and internships.</div>
+      </div>
+      <div class="muted">{{ jobs|length }} job(s) found</div>
+    </div>
+
+    <div class="content">
+      <section>
+        {% for job in jobs %}
+          <article class="job">
+            <h3>{{ job.title }}</h3>
+            <div>{{ job.company }} · {{ job.location }}</div>
+            <span class="tag">{{ job.type }}</span>
+          </article>
+        {% else %}
+          <div class="empty">No jobs found. Try another search.</div>
+        {% endfor %}
+      </section>
+
+      <aside class="form-card" id="post-job">
+        <h2>Post a Job</h2>
+        <p class="muted">Add a sample opportunity to the job board.</p>
+        <form method="post" action="/">
+          <label>Job Title</label>
+          <input name="title" placeholder="e.g. Python Developer" required>
+          <label>Company Name</label>
+          <input name="company" placeholder="e.g. ABC Technologies" required>
+          <label>Location</label>
+          <input name="location" placeholder="e.g. Pune or Remote" required>
+          <label>Job Type</label>
+          <select name="job_type">
+            <option>Full-time</option>
+            <option>Part-time</option>
+            <option>Internship</option>
+            <option>Remote</option>
+          </select>
+          <button type="submit">Add Job</button>
+        </form>
+      </aside>
+    </div>
+  </main>
+
+  <footer>© 2026 JobConnect · Simple job portal demo</footer>
+</body>
+</html>
+
